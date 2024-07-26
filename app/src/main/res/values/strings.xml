@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Stealth Camera</string>
+    <string name="xposeddescription">An Xposed module that adds a mute option to the camera app\'s settings.</string>
+    <string name="xposedminversion">82</string>
+</resources>

@@ -1,0 +1,25 @@
+package kr.stonecold.stealthcamera.common
+
+@Suppress("unused")
+object Util {
+    fun doesClassExist(className: String, classLoader: ClassLoader): Boolean {
+        return try {
+            Class.forName(className, true, classLoader)
+            true
+        } catch (e: ClassNotFoundException) {
+            false
+        }
+    }
+
+    fun doesMethodExist(className: String, classLoader: ClassLoader, methodName: String, vararg parameterTypes: Class<*>): Boolean {
+        return try {
+            val clazz = Class.forName(className, true, classLoader)
+            clazz.getDeclaredMethod(methodName, *parameterTypes) // getDeclaredMethod 사용
+            true
+        } catch (e: ClassNotFoundException) {
+            false
+        } catch (e: NoSuchMethodException) {
+            false
+        }
+    }
+}
