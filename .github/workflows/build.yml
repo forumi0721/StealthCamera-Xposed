@@ -54,6 +54,6 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.PROJECT_NAME }}-debug-${{ env.SHORT_SHA }}.apk
+          name: ${{ env.PROJECT_NAME }}-debug-${{ env.SHORT_SHA }}
           path: app/build/outputs/apk/debug/app-debug.apk
 
