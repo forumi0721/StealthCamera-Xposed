@@ -2,6 +2,11 @@ package kr.stonecold.stealthcamera.common
 
 @Suppress("unused")
 object Util {
+    fun buildMethodKey(className: String, methodName: String, vararg parameterTypes: Class<*>): String {
+        val parameters = parameterTypes.joinToString(",") { it.name }
+        return "$className.$methodName($parameters)"
+    }
+
     fun doesClassExist(className: String, classLoader: ClassLoader): Boolean {
         return try {
             Class.forName(className, true, classLoader)

@@ -35,7 +35,7 @@ object HookComAndroidCamera {
         val methodName = "getCountry"
         val parameterTypes = emptyArray<Class<*>>()
 
-        val methodKey = "$className.$methodName"
+        val methodKey = Util.buildMethodKey(className, methodName, *parameterTypes)
         if (methodExistenceMap[methodKey] == null) {
             Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
                 methodExistenceMap[methodKey] = it
@@ -53,6 +53,8 @@ object HookComAndroidCamera {
             *parameterTypes,
             XC_MethodReplacement.returnConstant("US")
         )
+
+        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
     }
 
     // ro.miui.region 으로 판단하는 경우 (case1)
@@ -65,7 +67,7 @@ object HookComAndroidCamera {
         val methodName = "get"
         val parameterTypes = arrayOf<Class<*>>(String::class.java)
 
-        val methodKey = "$className.$methodName"
+        val methodKey = Util.buildMethodKey(className, methodName, *parameterTypes)
         if (methodExistenceMap[methodKey] == null) {
             Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
                 methodExistenceMap[methodKey] = it
@@ -89,6 +91,8 @@ object HookComAndroidCamera {
                 }
             }
         )
+
+        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
     }
 
     // ro.miui.region 으로 판단하는 경우 (case2)
@@ -101,7 +105,7 @@ object HookComAndroidCamera {
         val methodName = "get"
         val parameterTypes = arrayOf<Class<*>>(String::class.java, String::class.java)
 
-        val methodKey = "$className.$methodName"
+        val methodKey = Util.buildMethodKey(className, methodName, *parameterTypes)
         if (methodExistenceMap[methodKey] == null) {
             Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
                 methodExistenceMap[methodKey] = it
@@ -125,6 +129,8 @@ object HookComAndroidCamera {
                 }
             }
         )
+
+        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
     }
 
     // ro.miui.region 으로 판단하는 경우 (구버전에서 쓰임)
@@ -137,7 +143,7 @@ object HookComAndroidCamera {
         val methodName = "get"
         val parameterTypes = arrayOf<Class<*>>(String::class.java)
 
-        val methodKey = "$className.$methodName"
+        val methodKey = Util.buildMethodKey(className, methodName, *parameterTypes)
         if (methodExistenceMap[methodKey] == null) {
             Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
                 methodExistenceMap[methodKey] = it

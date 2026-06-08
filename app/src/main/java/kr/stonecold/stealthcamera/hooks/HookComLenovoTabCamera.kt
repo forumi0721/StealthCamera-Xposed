@@ -30,7 +30,7 @@ object HookComLenovoTabCamera {
         val methodName = "getCountryCode"
         val parameterTypes = emptyArray<Class<*>>()
 
-        val methodKey = "$className.$methodName"
+        val methodKey = Util.buildMethodKey(className, methodName, *parameterTypes)
         if (methodExistenceMap[methodKey] == null) {
             Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
                 methodExistenceMap[methodKey] = it

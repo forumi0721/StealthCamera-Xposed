@@ -30,5 +30,15 @@ class XposedInit : IXposedHookLoadPackage {
         if (lpparam.packageName == "com.zui.camera") {
             HookComZuiCamera.handleLoadPackage(lpparam)
         }
+
+        // Lineageos Aperture (org.lineageos.aperture)
+        if (lpparam.packageName == "org.lineageos.aperture") {
+            HookOrgLineageosAperture.handleLoadPackage(lpparam)
+        }
+
+        // OpenCamera (net.sourceforge.opencamera)
+        if (lpparam.packageName == "net.sourceforge.opencamera") {
+            HookNetSourceforgeOpencamera.handleLoadPackage(lpparam)
+        }
     }
 }
