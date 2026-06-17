@@ -34,7 +34,7 @@ object HookOrgLineageosAperture {
         if (methodExistenceMap[methodKey] == null) {
             Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
                 methodExistenceMap[methodKey] = it
-                XposedUtil.xposedInfo(tag, "Method existence check for $className.$methodName: $it")
+                XposedUtil.xposedDebug(tag, "Method existence check for $className.$methodName: $it")
             }
         }
         if (methodExistenceMap[methodKey] != true) {
@@ -49,6 +49,6 @@ object HookOrgLineageosAperture {
             XC_MethodReplacement.returnConstant(false)
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 }

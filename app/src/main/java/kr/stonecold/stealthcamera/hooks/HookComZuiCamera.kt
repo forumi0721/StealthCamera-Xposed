@@ -49,6 +49,6 @@ object HookComZuiCamera {
             XC_MethodReplacement.returnConstant(false)
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 }

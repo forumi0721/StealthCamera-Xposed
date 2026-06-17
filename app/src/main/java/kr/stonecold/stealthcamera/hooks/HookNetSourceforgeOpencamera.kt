@@ -63,7 +63,7 @@ object HookNetSourceforgeOpencamera {
             }
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 
     private fun hookCanDisableShutterSound(lpparam: XC_LoadPackage.LoadPackageParam?) {
@@ -129,7 +129,7 @@ object HookNetSourceforgeOpencamera {
             }
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 
     private fun hookEnableShutterSound(lpparam: XC_LoadPackage.LoadPackageParam?, className: String) {
@@ -163,7 +163,7 @@ object HookNetSourceforgeOpencamera {
             }
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 
     private fun hookMustPlayShutterSound(lpparam: XC_LoadPackage.LoadPackageParam?) {
@@ -194,6 +194,6 @@ object HookNetSourceforgeOpencamera {
             XC_MethodReplacement.returnConstant(false)
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 }

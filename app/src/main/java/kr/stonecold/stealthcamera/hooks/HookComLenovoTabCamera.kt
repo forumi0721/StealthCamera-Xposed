@@ -49,6 +49,6 @@ object HookComLenovoTabCamera {
             XC_MethodReplacement.returnConstant("US")
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 }

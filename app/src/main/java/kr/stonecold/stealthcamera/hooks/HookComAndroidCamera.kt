@@ -54,7 +54,7 @@ object HookComAndroidCamera {
             XC_MethodReplacement.returnConstant("US")
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 
     // ro.miui.region 으로 판단하는 경우 (case1)
@@ -92,7 +92,7 @@ object HookComAndroidCamera {
             }
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 
     // ro.miui.region 으로 판단하는 경우 (case2)
@@ -130,7 +130,7 @@ object HookComAndroidCamera {
             }
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 
     // ro.miui.region 으로 판단하는 경우 (구버전에서 쓰임)
@@ -168,6 +168,6 @@ object HookComAndroidCamera {
             }
         )
 
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 }
