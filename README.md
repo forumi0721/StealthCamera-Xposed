@@ -1,14 +1,13 @@
 # Stealth Camera
 
 ## 개요
-**Stealth Camera**는 Xiaomi/Poco Leica Camera (com.android.camera), Lenovo Zui Camera (com.zui.camera), Lenovo Tab Camera (com.lenovotab.camera) 앱의 무음 설정을 활성화해주는 앱입니다.
+**Stealth Camera**는 libxposed 기반 모듈로, 지원 대상 카메라 앱의 셔터음 제한 설정을 우회해 무음 촬영 설정을 사용할 수 있게 합니다. 대상은 Xiaomi/Poco Camera (`com.android.camera`), Lenovo Zui Camera (`com.zui.camera`), Lenovo Tab Camera (`com.lenovotab.camera`), LineageOS Aperture (`org.lineageos.aperture`), Open Camera (`net.sourceforge.opencamera`)입니다.
 
 ## 주요 기능
-- **무음 설정 활성화:** 특정 국가 코드 또는 설정 값에 의해 비활성화된 무음 기능을 후킹하여 활성화합니다.
+- **무음 설정 활성화:** 대상 앱별 국가 코드, 설정 값 또는 셔터음 관련 메서드를 후킹합니다.
 
 ## 구현 방식
-1. **국가 코드 후킹:** 무음 기능을 비활성화하는 국가 코드를 탐지하고 이를 후킹하여 무음 기능을 활성화합니다.
-2. **설정 값 후킹:** 무음 기능을 비활성화하는 특정 설정 값을 후킹하여 무음 기능을 활성화합니다.
+1. **대상 앱별 후킹:** 각 앱의 구현에 따라 국가 코드나 셔터음 관련 설정·메서드의 반환값을 조정합니다.
 
 ## 소스 코드
 소스 코드는 GitHub에서 확인할 수 있습니다: [Stealth Camera 소스 코드](https://github.com/forumi0721/StealthCamera)
@@ -18,11 +17,14 @@
 
 ## 설치 방법
 1. **LSPosed 설치**
-   - Stealth Camera를 사용하려면 먼저 LSPosed를 설치해야 합니다. (루팅된 기기에서만 가능)
+   - 모듈을 사용하려면 LSPosed가 필요합니다. 일반적으로 루팅된 기기에 설치합니다.
 2. **Stealth Camera 다운로드 및 설치**
    - [Release 페이지](https://github.com/forumi0721/StealthCamera/releases)에서 최신 버전을 다운로드하여 설치합니다.
 3. **LSPosed에서 활성화**
-   - LSPosed에서 Stealth Camera 모듈을 활성화합니다.
+   - LSPosed에서 Stealth Camera 모듈을 활성화하고 적용할 대상 앱을 모듈 범위(scope)로 선택합니다.
+
+## 빌드
+- 이 모듈은 libxposed API를 사용합니다. 로컬 디버그 APK는 `./build.sh debug`로 빌드합니다.
 
 ## 중요 사항
 - 무음 기능 활성화는 법적 규제를 따르는 범위 내에서 사용해야 합니다.

@@ -1,199 +1,59 @@
+@file:Suppress("DEPRECATION")
+
 package kr.stonecold.stealthcamera.hooks
 
 import android.hardware.Camera
-import de.robv.android.xposed.XC_MethodHook
-import de.robv.android.xposed.XC_MethodReplacement
-import de.robv.android.xposed.XposedHelpers
-import de.robv.android.xposed.callbacks.XC_LoadPackage
+import io.github.libxposed.api.XposedInterface
+import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
 import kr.stonecold.stealthcamera.common.Util
 import kr.stonecold.stealthcamera.common.XposedUtil
 
 object HookNetSourceforgeOpencamera {
-    private var tag: String = this::class.java.simpleName
+    private val tag = this::class.java.simpleName
 
-    private val methodExistenceMap = mutableMapOf<String, Boolean?>()
-
-    fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam?) {
-        if (lpparam == null) {
-            return
-        }
-
-        if (lpparam.packageName == "net.sourceforge.opencamera") {
-            hookGetCameraInfo(lpparam)
-            hookCanDisableShutterSound(lpparam)
-            hookGetShutterSoundPref(lpparam)
-            hookEnableShutterSound(lpparam, "net.sourceforge.opencamera.cameracontroller.CameraController1")
-            hookEnableShutterSound(lpparam, "net.sourceforge.opencamera.cameracontroller.CameraController2")
-            hookMustPlayShutterSound(lpparam)
-        }
+    fun handlePackageReady(param: PackageReadyParam, xposed: XposedInterface) {
+        if (param.packageName != "net.sourceforge.opencamera") return
+        hookGetCameraInfo(param, xposed)
+        hookCanDisableShutterSound(param, xposed)
+        hookMustPlayShutterSound(param, xposed)
+        logMethodIfExists(param, "net.sourceforge.opencamera.MyApplicationInterface", "getShutterSoundPref")
+        logMethodIfExists(param, "net.sourceforge.opencamera.cameracontroller.CameraController1", "enableShutterSound", Boolean::class.javaPrimitiveType ?: Boolean::class.java)
+        logMethodIfExists(param, "net.sourceforge.opencamera.cameracontroller.CameraController2", "enableShutterSound", Boolean::class.javaPrimitiveType ?: Boolean::class.java)
     }
 
-    private fun hookGetCameraInfo(lpparam: XC_LoadPackage.LoadPackageParam?) {
-        if (lpparam == null) {
-            return
+    private fun hookGetCameraInfo(param: PackageReadyParam, xposed: XposedInterface) {
+        val method = findMethod(param, "android.hardware.Camera", "getCameraInfo", Int::class.javaPrimitiveType!!, Camera.CameraInfo::class.java) ?: return
+        xposed.hook(method).intercept { chain ->
+            val result = chain.proceed()
+            (chain.getArg(1) as? Camera.CameraInfo)?.canDisableShutterSound = true
+            result
         }
-
-        val className = "android.hardware.Camera"
-        val methodName = "getCameraInfo"
-        val parameterTypes = arrayOf<Class<*>>(Int::class.java, Camera.CameraInfo::class.java)
-
-        val methodKey = Util.buildMethodKey(className, methodName, *parameterTypes)
-        if (methodExistenceMap[methodKey] == null) {
-            Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
-                methodExistenceMap[methodKey] = it
-                XposedUtil.xposedInfo(tag, "Method existence check for $className.$methodName: $it")
-            }
-        }
-        if (methodExistenceMap[methodKey] != true) {
-            return
-        }
-
-        XposedHelpers.findAndHookMethod(
-            className,
-            lpparam.classLoader,
-            methodName,
-            *parameterTypes,
-            object : XC_MethodHook() {
-                override fun afterHookedMethod(param: MethodHookParam) {
-                    val cameraInfo = param.args[1] as? Camera.CameraInfo ?: return
-
-                    cameraInfo.canDisableShutterSound = true
-                    XposedUtil.xposedDebug(tag, "$className.$methodName patched canDisableShutterSound=true.")
-                }
-            }
-        )
-
-        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
+        logHooked(method.declaringClass.name, method.name)
     }
 
-    private fun hookCanDisableShutterSound(lpparam: XC_LoadPackage.LoadPackageParam?) {
-        if (lpparam == null) {
-            return
-        }
-
-        val className = "net.sourceforge.opencamera.preview.Preview"
-        val methodName = "canDisableShutterSound"
-        val parameterTypes = emptyArray<Class<*>>()
-
-        val methodKey = Util.buildMethodKey(className, methodName, *parameterTypes)
-        if (methodExistenceMap[methodKey] == null) {
-            Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
-                methodExistenceMap[methodKey] = it
-                XposedUtil.xposedInfo(tag, "Method existence check for $className.$methodName: $it")
-            }
-        }
-        if (methodExistenceMap[methodKey] != true) {
-            return
-        }
-
-        XposedHelpers.findAndHookMethod(
-            className,
-            lpparam.classLoader,
-            methodName,
-            *parameterTypes,
-            XC_MethodReplacement.returnConstant(true)
-        )
-
-        XposedUtil.xposedDebug(tag, "Successfully registered $className.$methodName.")
+    private fun hookCanDisableShutterSound(param: PackageReadyParam, xposed: XposedInterface) {
+        val method = findMethod(param, "net.sourceforge.opencamera.preview.Preview", "canDisableShutterSound") ?: return
+        xposed.hook(method).intercept { true }
+        logHooked(method.declaringClass.name, method.name)
     }
 
-    private fun hookGetShutterSoundPref(lpparam: XC_LoadPackage.LoadPackageParam?) {
-        if (lpparam == null) {
-            return
-        }
-
-        val className = "net.sourceforge.opencamera.MyApplicationInterface"
-        val methodName = "getShutterSoundPref"
-        val parameterTypes = emptyArray<Class<*>>()
-
-        val methodKey = Util.buildMethodKey(className, methodName, *parameterTypes)
-        if (methodExistenceMap[methodKey] == null) {
-            Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
-                methodExistenceMap[methodKey] = it
-                XposedUtil.xposedInfo(tag, "Method existence check for $className.$methodName: $it")
-            }
-        }
-        if (methodExistenceMap[methodKey] != true) {
-            return
-        }
-
-        XposedHelpers.findAndHookMethod(
-            className,
-            lpparam.classLoader,
-            methodName,
-            *parameterTypes,
-            object : XC_MethodHook() {
-                override fun afterHookedMethod(param: MethodHookParam) {
-                    XposedUtil.xposedDebug(tag, "$className.$methodName returned ${param.result}.")
-                }
-            }
-        )
-
-        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
+    private fun hookMustPlayShutterSound(param: PackageReadyParam, xposed: XposedInterface) {
+        val method = findMethod(param, "android.media.MediaActionSound", "mustPlayShutterSound") ?: return
+        xposed.hook(method).intercept { false }
+        logHooked(method.declaringClass.name, method.name)
     }
 
-    private fun hookEnableShutterSound(lpparam: XC_LoadPackage.LoadPackageParam?, className: String) {
-        if (lpparam == null) {
-            return
-        }
-
-        val methodName = "enableShutterSound"
-        val parameterTypes = arrayOf<Class<*>>(Boolean::class.javaPrimitiveType ?: Boolean::class.java)
-
-        val methodKey = Util.buildMethodKey(className, methodName, *parameterTypes)
-        if (methodExistenceMap[methodKey] == null) {
-            Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
-                methodExistenceMap[methodKey] = it
-                XposedUtil.xposedInfo(tag, "Method existence check for $className.$methodName: $it")
-            }
-        }
-        if (methodExistenceMap[methodKey] != true) {
-            return
-        }
-
-        XposedHelpers.findAndHookMethod(
-            className,
-            lpparam.classLoader,
-            methodName,
-            *parameterTypes,
-            object : XC_MethodHook() {
-                override fun beforeHookedMethod(param: MethodHookParam) {
-                    XposedUtil.xposedDebug(tag, "$className.$methodName called with enabled=${param.args[0]}.")
-                }
-            }
-        )
-
-        XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
+    private fun logMethodIfExists(param: PackageReadyParam, className: String, methodName: String, vararg parameterTypes: Class<*>) {
+        val method = findMethod(param, className, methodName, *parameterTypes) ?: return
+        XposedUtil.xposedInfo(tag, "Found $className.$methodName.")
     }
 
-    private fun hookMustPlayShutterSound(lpparam: XC_LoadPackage.LoadPackageParam?) {
-        if (lpparam == null) {
-            return
+    private fun findMethod(param: PackageReadyParam, className: String, methodName: String, vararg parameterTypes: Class<*>): java.lang.reflect.Method? =
+        Util.findDeclaredMethodIfExists(className, param.classLoader, methodName, *parameterTypes).also {
+            if (it == null) XposedUtil.xposedInfo(tag, "Skipping $className.$methodName: method not found")
         }
 
-        val className = "android.media.MediaActionSound"
-        val methodName = "mustPlayShutterSound"
-        val parameterTypes = emptyArray<Class<*>>()
-
-        val methodKey = Util.buildMethodKey(className, methodName, *parameterTypes)
-        if (methodExistenceMap[methodKey] == null) {
-            Util.doesMethodExist(className, lpparam.classLoader, methodName, *parameterTypes).also {
-                methodExistenceMap[methodKey] = it
-                XposedUtil.xposedInfo(tag, "Method existence check for $className.$methodName: $it")
-            }
-        }
-        if (methodExistenceMap[methodKey] != true) {
-            return
-        }
-
-        XposedHelpers.findAndHookMethod(
-            className,
-            lpparam.classLoader,
-            methodName,
-            *parameterTypes,
-            XC_MethodReplacement.returnConstant(false)
-        )
-
+    private fun logHooked(className: String, methodName: String) {
         XposedUtil.xposedInfo(tag, "Successfully registered $className.$methodName.")
     }
 }
