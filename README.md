@@ -24,7 +24,7 @@
    - LSPosed에서 Stealth Camera 모듈을 활성화하고 적용할 대상 앱을 모듈 범위(scope)로 선택합니다.
 
 ## 빌드
-- 이 모듈은 libxposed API를 사용합니다. 로컬 디버그 APK는 `./build.sh debug`로 빌드합니다.
+- 이 모듈은 libxposed API를 사용합니다. JDK 27 환경에서 `./build.sh debug`로 디버그 APK를, `./build.sh release`로 서명된 릴리즈 APK를 빌드합니다. GitHub Actions는 `main` push 시 디버그 빌드를 실행하고 `vMAJOR.MINOR.PATCH` 태그 push 시 릴리즈를 생성합니다.
 
 ## 중요 사항
 - 무음 기능 활성화는 법적 규제를 따르는 범위 내에서 사용해야 합니다.

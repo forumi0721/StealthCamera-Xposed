@@ -11,18 +11,17 @@ val computedVersionCode = appVersionParts[0] * 1_000_000 + appVersionParts[1] * 
 
 android {
     namespace = "kr.stonecold.stealthcamera"
-    compileSdk = 37
-    compileSdkMinor = 1
+    compileSdk {
+        version = release(37)
+    }
     defaultConfig {
         applicationId = "kr.stonecold.stealthcamera"
         minSdk = 33
         targetSdk = 37
         versionCode = computedVersionCode
         versionName = appVersion
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-
     signingConfigs {
         create("release") {
             val releaseStore = providers.gradleProperty("keystoreFile")
@@ -37,16 +36,16 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
-            isShrinkResources = false
-
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            optimization {
+                enable = true
+                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+            }
             signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
         buildConfig = true
@@ -62,13 +61,11 @@ android {
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-
     compileOnly(libs.libxposed.api)
 }
