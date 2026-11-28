@@ -69,3 +69,6 @@ Thumbs.db
 Thumbs.db:encryptable
 ehthumbs.db
 desktop.ini
+
+# Local update credential
+/update-token.txt
