@@ -27,7 +27,7 @@ android {
     defaultConfig {
         manifestPlaceholders["updaterEnabled"] = (!publicBuild).toString()
         applicationId = "kr.stonecold.stealthcamera"
-        minSdk = 33
+        minSdk = 30
         targetSdk = 37
         versionCode = computedVersionCode
         versionName = appVersion
